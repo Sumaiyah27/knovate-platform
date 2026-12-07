@@ -2,9 +2,6 @@ name: Prepare KNOVATE website
 on:
   push:
     branches: [main]
-    paths:
-      - "KNOVATE-ready.zip"
-      - ".github/workflows/prepare-site.yml"
 permissions:
   contents: write
 jobs:
