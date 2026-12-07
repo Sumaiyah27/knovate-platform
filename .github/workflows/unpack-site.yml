@@ -1,0 +1,30 @@
+name: Prepare KNOVATE website files
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'KNOVATE-ready.zip'
+      - '.github/workflows/unpack-site.yml'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract website into repository root
+        run: |
+          test -f KNOVATE-ready.zip
+          mkdir -p /tmp/knovate-site
+          unzip -q KNOVATE-ready.zip -d /tmp/knovate-site
+          cp -a /tmp/knovate-site/KNOVATE/. .
+          rm -rf KNOVATE-ready.zip /tmp/knovate-site
+      - name: Commit extracted website files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Prepare KNOVATE website source for deployment"
+            git push
+          fi
