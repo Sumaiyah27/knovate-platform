@@ -1,0 +1,3633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174B3A">
+<title>KNOVATE | Islamic Learning Community</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap');
+
+:root {
+    --green: #174B3A;
+    --green2: #167C70;
+    --gold: #C7A451;
+    --cream: #F4F9FC;
+    --white: #ffffff;
+    --text: #293630;
+    --muted: #7d8780;
+    --border: #e8e5dc;
+    --soft: #E5F2F8;
+    --danger: #b34d4d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    min-height: 100vh;
+}
+
+.app[hidden],
+.auth-screen[hidden] {
+    display: none;
+}
+
+.auth-screen {
+    min-height: 100vh;
+    padding: 24px;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 85% 12%, rgba(197,164,109,.22), transparent 28%),
+        linear-gradient(135deg, #102e27, #244d3e);
+}
+
+.auth-panel {
+    width: min(100%, 440px);
+    background: white;
+    padding: 34px;
+    border-radius: 6px;
+    box-shadow: 0 22px 65px rgba(0,0,0,.2);
+}
+
+.auth-panel img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    margin-bottom: 18px;
+}
+
+.auth-panel h1 {
+    color: var(--green);
+    font: 500 30px 'Playfair Display', serif;
+    margin-bottom: 8px;
+}
+
+.auth-panel p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.auth-message {
+    min-height: 20px;
+    color: var(--green2) !important;
+    margin: 12px 0 0 !important;
+}
+
+.sign-out {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--green);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 250px;
+    background: var(--green);
+    color: white;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 5px 22px;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.brand img {
+    width: 67px;
+    height: 67px;
+    object-fit: contain;
+    background: #eae6d8;
+    border-radius: 5px;
+}
+
+.brand-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.brand-subtitle {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.nav-heading {
+    color: #aebdb3;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 27px 10px 12px;
+}
+
+.nav-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #d5ddd7;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-align: left;
+    padding: 12px 13px;
+    margin: 3px 0;
+    border-radius: 5px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: var(--green2);
+    color: white;
+}
+
+.nav-icon {
+    width: 19px;
+    font-size: 17px;
+    text-align: center;
+}
+
+.owner-card {
+    margin-top: auto;
+    padding: 15px 10px 5px;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.owner-avatar {
+    width: 37px;
+    height: 37px;
+    background: var(--gold);
+    color: var(--green);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.owner-name {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.owner-role {
+    font-size: 10px;
+    color: #b6c4bb;
+    margin-top: 3px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 76px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: var(--green);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.owner-label {
+    color: var(--green);
+    background: var(--soft);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.mobile-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--green);
+    font-size: 23px;
+}
+
+.content {
+    padding: 32px 35px 65px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* BUTTONS */
+
+.btn {
+    padding: 10px 16px;
+    border: none;
+    background: var(--green);
+    color: white;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: var(--green2);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--green);
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--green);
+}
+
+.btn-danger {
+    background: #fff0ef;
+    color: var(--danger);
+}
+
+.btn-small {
+    padding: 7px 11px;
+    font-size: 11px;
+}
+
+.action-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* GENERAL COMPONENTS */
+
+.eyebrow {
+    font-size: 10px;
+    color: #a17e45;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 9px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 28px 0 18px;
+}
+
+.section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: var(--green);
+    font-weight: 500;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    font-size: 11px;
+}
+
+.empty {
+    background: white;
+    border: 1px dashed #d3d2c9;
+    padding: 45px 20px;
+    text-align: center;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.empty strong {
+    display: block;
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+/* WELCOME BANNER */
+
+.welcome {
+    background:
+        radial-gradient(circle at 90% 20%, rgba(197,164,109,.19), transparent 35%),
+        linear-gradient(120deg, #102e27, #244d3e);
+    color: white;
+    border-radius: 7px;
+    padding: 38px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome::after {
+    content: "علم";
+    font-family: 'Amiri', serif;
+    font-size: 110px;
+    color: rgba(197,164,109,.15);
+    position: absolute;
+    right: 40px;
+    top: 10px;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #d2ded5;
+    font-size: 13px;
+    max-width: 560px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome .btn {
+    position: relative;
+    z-index: 1;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    color: var(--green);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* ROOMS */
+
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.room-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.room-top {
+    background: var(--green);
+    padding: 24px;
+    color: white;
+    min-height: 100px;
+}
+
+.room-top span {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.room-body {
+    padding: 18px;
+}
+
+.room-body h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.room-body p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    min-height: 40px;
+    margin-bottom: 15px;
+}
+
+/* LIBRARY */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 4px;
+    outline: none;
+    font-size: 12px;
+}
+
+.search:focus,
+.field:focus {
+    border-color: var(--gold);
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.resource-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 19px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.resource-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.resource-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--green);
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.resource-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 13px;
+    overflow-wrap: anywhere;
+}
+
+.resource-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    margin-bottom: 13px;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--soft);
+    color: var(--green);
+    padding: 5px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    width: fit-content;
+    margin-bottom: 9px;
+}
+
+/* NOTES */
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.note-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.note-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.note-body {
+    white-space: pre-wrap;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    margin: 12px 0;
+}
+
+/* COMMUNITY POSTS */
+
+.post {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px;
+    margin-bottom: 15px;
+}
+
+.post-author {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.avatar {
+    height: 38px;
+    width: 38px;
+    background: var(--soft);
+    display: grid;
+    place-items: center;
+    color: var(--green);
+    border-radius: 50%;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+}
+
+.post-author strong {
+    font-size: 12px;
+    color: var(--green);
+}
+
+.post-author span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.post-text {
+    white-space: pre-wrap;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+/* EVENTS */
+
+.event-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.event {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.event h3 {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+/* ABOUT */
+
+.about-banner {
+    text-align: center;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.about-logo {
+    width: 180px;
+    max-width: 100%;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.about-banner h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.about-banner p {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.9;
+}
+
+.founder-box {
+    background: var(--green);
+    color: white;
+    padding: 30px;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+.founder-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+/* MODAL */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,17,13,.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.modal-backdrop.open {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 570px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 7px;
+    padding: 27px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    color: var(--green);
+    font-size: 24px;
+}
+
+.close {
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: var(--muted);
+}
+
+/* FORMS */
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--green);
+    font-weight: 600;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.field {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    outline: none;
+    border-radius: 4px;
+    font-size: 12px;
+    background: white;
+    color: var(--text);
+}
+
+textarea.field {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.field-hint {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--green);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 5px;
+    font-size: 12px;
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: .25s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .room-grid,
+    .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:750px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .topbar {
+        padding: 0 18px;
+    }
+
+    .content {
+        padding: 25px 17px 50px;
+    }
+
+    .welcome {
+        padding: 28px 22px;
+    }
+
+    .welcome h1 {
+        font-size: 29px;
+    }
+
+    .welcome::after {
+        right: 8px;
+        font-size: 75px;
+    }
+
+    .heading {
+        font-size: 27px;
+    }
+
+    .room-grid,
+    .resource-grid,
+    .notes-grid,
+    .event-list {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-label {
+        display: none;
+    }
+
+    .auth-panel {
+        padding: 26px 21px;
+    }
+}
+
+@media(max-width:400px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat {
+        padding: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="auth-screen" id="authScreen">
+    <div class="auth-panel">
+        <img src="KNOVATE%20Monogram%20Logo.png" alt="KNOVATE Logo">
+        <h1>KNOVATE</h1>
+        <p id="authDescription">A thoughtful space to learn, reflect and grow. Sign in with the email address invited by the KNOVATE owner.</p>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email address</label>
+                <input class="field" id="loginEmail" name="email" type="email" autocomplete="email" required>
+            </div>
+            <button class="btn" type="submit" style="width:100%;">Email me a sign-in link</button>
+        </form>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+    </div>
+</section>
+
+<div class="app" id="appShell" hidden>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <img src="KNOVATE%20Monogram%20Logo.png" alt="KNOVATE Logo">
+        <div>
+            <div class="brand-title">KNOVATE</div>
+            <div class="brand-subtitle">LEARN · REFLECT · GROW</div>
+        </div>
+    </div>
+
+    <div class="nav-heading">COMMUNITY</div>
+
+    <button class="nav-item active" data-tab="community">
+        <span class="nav-icon">⌂</span> Community Feed
+    </button>
+
+    <button class="nav-item" data-tab="classroom">
+        <span class="nav-icon">▤</span> Classroom & Rooms
+    </button>
+
+    <button class="nav-item" data-tab="courses">
+        <span class="nav-icon">▣</span> Courses
+    </button>
+
+    <button class="nav-item" data-tab="members" data-owner-only hidden>
+        <span class="nav-icon">♙</span> Members
+    </button>
+
+    <button class="nav-item" data-tab="library" data-owner-only hidden>
+        <span class="nav-icon">▧</span> Resource Library
+    </button>
+
+    <button class="nav-item" data-tab="notes" data-owner-only hidden>
+        <span class="nav-icon">✎</span> Notes & Documents
+    </button>
+
+    <div class="nav-heading">ACTIVITIES</div>
+
+    <button class="nav-item" data-tab="events">
+        <span class="nav-icon">◷</span> Events & Schedule
+    </button>
+
+    <button class="nav-item" data-tab="about">
+        <span class="nav-icon">◇</span> About KNOVATE
+    </button>
+
+    <div class="owner-card">
+        <div class="owner-avatar">S</div>
+        <div class="owner-name" id="profileName">KNOVATE Member</div>
+        <div class="owner-role" id="profileRole">Member</div>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div style="display:flex;align-items:center;gap:14px;">
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+            <h1 class="page-title" id="pageTitle">Community</h1>
+        </div>
+
+        <div class="topbar-right">
+            <span class="owner-label" id="workspaceLabel">MEMBER SPACE</span>
+            <button class="btn btn-gold btn-small" id="quickAdd" hidden>
+                + Create
+            </button>
+            <button class="btn btn-small sign-out" id="signOut">Sign out</button>
+        </div>
+
+    </header>
+
+    <section class="content" id="content"></section>
+
+</main>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="modal-backdrop" id="modalBackdrop">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Create</h2>
+            <button class="close" id="closeModal">×</button>
+        </div>
+
+        <div id="modalBody"></div>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+
+/* ============================================
+   KNOVATE COMMUNITY
+   FOUNDER: SUMAIYAH FAT-HI GURNAH
+============================================ */
+
+/* Cloud-backed content; Supabase enforces the owner/member access rules. */
+
+
+/* DATABASE */
+
+const STORAGE_KEY = "knovate_community_database_v1";
+const cloud = window.supabase?.createClient && window.KNOVATE_SUPABASE_URL && window.KNOVATE_SUPABASE_ANON_KEY
+    ? window.supabase.createClient(window.KNOVATE_SUPABASE_URL, window.KNOVATE_SUPABASE_ANON_KEY)
+    : null;
+
+let currentProfile = null;
+let currentUser = null;
+let memberList = [];
+let courseProgress = [];
+let cloudQueue = Promise.resolve();
+let activeCourse = null;
+let activeUserId = null;
+
+const starterData = {
+
+    rooms: [
+        {
+            id: "room_quran",
+            name: "Qur'an & Tafsir",
+            description: "Study the Qur'an, its meanings, Tafsir and related sciences.",
+            icon: "📖"
+        },
+        {
+            id: "room_aqeedah",
+            name: "Aqeedah",
+            description: "Explore foundational topics in Islamic creed.",
+            icon: "◇"
+        },
+        {
+            id: "room_fiqh",
+            name: "Fiqh",
+            description: "Organised learning resources for Islamic jurisprudence.",
+            icon: "⚖"
+        },
+        {
+            id: "room_hadith",
+            name: "Hadith Studies",
+            description: "Learn about the Sunnah and the sciences of Hadith.",
+            icon: "✦"
+        },
+        {
+            id: "room_arabic",
+            name: "Arabic Studies",
+            description: "Develop Arabic language skills through structured learning.",
+            icon: "ع"
+        }
+    ],
+
+    resources: [],
+
+    notes: [],
+
+    posts: [
+        {
+            id: "welcome_post",
+            author: "Sumaiyah Fat-hi Gurnah",
+            body: "Assalamu Alaikum wa Rahmatullahi wa Barakatuh!\n\nWelcome to KNOVATE, a learning community dedicated to beneficial knowledge, structured study, reflection and growth.\n\nThis is our starting space. I look forward to building an organised learning environment with useful resources, notes, courses and study discussions.\n\nMay Allah grant us beneficial knowledge and make our efforts sincere.",
+            date: new Date().toISOString()
+        }
+    ],
+
+    events: [],
+
+    courses: []
+
+};
+
+
+function loadData() {
+
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved) {
+            const parsed = JSON.parse(saved);
+
+            return {
+                rooms: Array.isArray(parsed.rooms) ? parsed.rooms : starterData.rooms,
+                resources: Array.isArray(parsed.resources) ? parsed.resources : [],
+                notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+                posts: Array.isArray(parsed.posts) ? parsed.posts : [],
+                events: Array.isArray(parsed.events) ? parsed.events : [],
+                courses: Array.isArray(parsed.courses) ? parsed.courses : []
+            };
+        }
+
+    } catch (error) {
+        console.error("Could not load saved data:", error);
+    }
+
+    return structuredClone(starterData);
+}
+
+
+let db = loadData();
+
+let activeTab = "community";
+
+let activeRoom = null;
+
+let librarySearch = "";
+
+let editingNote = null;
+
+
+function saveData() {
+
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    } catch (error) {
+        console.error(error);
+        notify("Storage is full. Remove some content and try again.");
+    }
+
+    if (cloud && currentProfile?.role === "owner") {
+        cloudQueue = cloudQueue.then(syncCloudData).catch(error => {
+            console.error("Cloud save failed:", error);
+            notify("Cloud save failed. Check your connection and try again.");
+        });
+    }
+
+}
+
+
+function isOwner() {
+    return currentProfile?.role === "owner" && currentProfile.status === "active";
+}
+
+
+async function syncRows(table, rows, mapRow) {
+    if (rows.length) {
+        const { error } = await cloud.from(table).upsert(rows.map(mapRow));
+        if (error) throw error;
+    }
+}
+
+
+async function removeStaleRows(table, rows) {
+    const { data, error } = await cloud.from(table).select("id");
+    if (error) throw error;
+    const activeIds = new Set(rows.map(row => row.id));
+    const staleIds = (data || []).filter(row => !activeIds.has(row.id)).map(row => row.id);
+    if (staleIds.length) {
+        const { error: deleteError } = await cloud.from(table).delete().in("id", staleIds);
+        if (deleteError) throw deleteError;
+    }
+}
+
+
+async function syncCloudData() {
+    if (!cloud || !isOwner()) return;
+
+    const modules = db.courses.flatMap(course => (course.modules || []).map((module, index) => ({
+        ...module,
+        courseId: course.id,
+        position: module.position ?? index
+    })));
+    const lessons = modules.flatMap(module => (module.lessons || []).map((lesson, index) => ({
+        ...lesson,
+        moduleId: module.id,
+        position: lesson.position ?? index
+    })));
+
+    await syncRows("rooms", db.rooms, room => ({
+        id: room.id, name: room.name, description: room.description, icon: room.icon || "📚"
+    }));
+    await syncRows("courses", db.courses, course => ({
+        id: course.id, room_id: course.roomId || null, title: course.title,
+        description: course.description || "", published: !!course.published,
+        settings: course.settings || { attachments: true, progress: true }
+    }));
+    await syncRows("resources", db.resources, resource => ({
+        id: resource.id, title: resource.title, description: resource.description || "",
+        category: resource.category || "", room_id: resource.roomId || null,
+        type: resource.type || "Other", storage_path: resource.storagePath || null,
+        file_name: resource.fileName || "", url: resource.url || ""
+    }));
+    await syncRows("posts", db.posts, post => ({
+        id: post.id, author_id: currentUser.id, author_name: post.author || "KNOVATE",
+        body: post.body, created_at: post.date || new Date().toISOString()
+    }));
+    await syncRows("events", db.events, item => ({
+        id: item.id, title: item.title, description: item.description || "",
+        event_date: item.date
+    }));
+    await syncRows("notes", db.notes, note => ({
+        id: note.id, title: note.title, category: note.category || "",
+        room_id: note.roomId || null, body: note.body
+    }));
+    await syncRows("course_modules", modules, module => ({
+        id: module.id, course_id: module.courseId, title: module.title, position: module.position
+    }));
+    await syncRows("course_lessons", lessons, lesson => ({
+        id: lesson.id, module_id: lesson.moduleId, title: lesson.title, body: lesson.body || "",
+        attachment_path: lesson.attachmentPath || null, attachment_url: lesson.attachmentLink || null,
+        position: lesson.position
+    }));
+
+    await removeStaleRows("course_lessons", lessons);
+    await removeStaleRows("course_modules", modules);
+    await removeStaleRows("resources", db.resources);
+    await removeStaleRows("notes", db.notes);
+    await removeStaleRows("posts", db.posts);
+    await removeStaleRows("events", db.events);
+    await removeStaleRows("courses", db.courses);
+    await removeStaleRows("rooms", db.rooms);
+}
+
+
+async function loadCloudData() {
+    const queries = [
+        cloud.from("rooms").select("*").order("created_at"),
+        cloud.from("resources").select("*").order("created_at", { ascending: false }),
+        cloud.from("posts").select("*").order("created_at", { ascending: false }),
+        cloud.from("events").select("*").order("event_date"),
+        cloud.from("courses").select("*").order("created_at", { ascending: false }),
+        cloud.from("course_modules").select("*").order("position"),
+        cloud.from("course_lessons").select("*").order("position"),
+        cloud.from("course_progress").select("*")
+    ];
+    if (isOwner()) {
+        queries.push(cloud.from("notes").select("*"));
+        queries.push(cloud.from("profiles").select("id,email,display_name,role,status,created_at").order("created_at"));
+    }
+
+    const results = await Promise.all(queries);
+    const failure = results.find(result => result.error);
+    if (failure?.error) throw failure.error;
+
+    const [rooms, resources, posts, events, courses, modules, lessons, progress] = results;
+    db.rooms = rooms.data.map(room => ({
+        id: room.id, name: room.name, description: room.description, icon: room.icon
+    }));
+    db.resources = resources.data.map(resource => ({
+        id: resource.id, title: resource.title, description: resource.description,
+        category: resource.category, roomId: resource.room_id || "", type: resource.type,
+        storagePath: resource.storage_path, fileName: resource.file_name, url: resource.url,
+        date: resource.created_at
+    }));
+    db.posts = posts.data.map(post => ({
+        id: post.id, author: post.author_name, body: post.body, date: post.created_at
+    }));
+    db.events = events.data.map(item => ({
+        id: item.id, title: item.title, description: item.description, date: item.event_date
+    }));
+    db.courses = courses.data.map(course => ({
+        id: course.id, roomId: course.room_id || "", title: course.title,
+        description: course.description, published: course.published, settings: course.settings || {}, modules: []
+    }));
+    modules.data.forEach(module => {
+        const course = db.courses.find(item => item.id === module.course_id);
+        if (course) course.modules.push({
+            id: module.id, title: module.title, position: module.position, lessons: []
+        });
+    });
+    lessons.data.forEach(lesson => {
+        const module = db.courses.flatMap(course => course.modules).find(item => item.id === lesson.module_id);
+        if (module) module.lessons.push({
+            id: lesson.id, title: lesson.title, body: lesson.body, position: lesson.position,
+            attachmentPath: lesson.attachment_path, attachmentUrl: lesson.attachment_url,
+            attachmentLink: lesson.attachment_url
+        });
+    });
+    await Promise.all(lessons.data.filter(lesson => lesson.attachment_path).map(async lesson => {
+        const { data } = await cloud.storage.from("knovate-files").createSignedUrl(lesson.attachment_path, 3600);
+        const mappedLesson = db.courses.flatMap(course => course.modules)
+            .flatMap(module => module.lessons).find(item => item.id === lesson.id);
+        if (mappedLesson && data?.signedUrl) mappedLesson.attachmentUrl = data.signedUrl;
+    }));
+    courseProgress = progress.data;
+    db.notes = isOwner() ? results[8].data.map(note => ({
+        id: note.id, title: note.title, category: note.category, roomId: note.room_id || "",
+        body: note.body, date: note.created_at
+    })) : [];
+    memberList = isOwner() ? results[9].data : [];
+}
+
+
+function makeId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+
+function formatDate(value) {
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "";
+
+    return date.toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    });
+}
+
+
+function notify(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2700);
+
+}
+
+
+function setAuthMessage(message) {
+    document.getElementById("authMessage").textContent = message;
+}
+
+
+async function enterApp(user) {
+    if (!cloud || activeUserId === user.id) return;
+    activeUserId = user.id;
+    currentUser = user;
+
+    try {
+        const { data: profile, error } = await cloud.from("profiles")
+            .select("id,email,display_name,role,status")
+            .eq("id", user.id)
+            .single();
+        if (error) throw error;
+        if (profile.status !== "active") throw new Error("This account has been disabled. Contact the KNOVATE owner.");
+
+        currentProfile = profile;
+        await loadCloudData();
+        document.getElementById("profileName").textContent = profile.display_name || profile.email;
+        document.getElementById("profileRole").textContent = isOwner() ? "Founder · Owner" : "Learner · Member";
+        document.getElementById("workspaceLabel").textContent = isOwner() ? "OWNER WORKSPACE" : "MEMBER SPACE";
+        document.getElementById("quickAdd").hidden = !isOwner();
+        document.querySelectorAll("[data-owner-only]").forEach(item => { item.hidden = !isOwner(); });
+        document.getElementById("authScreen").hidden = true;
+        document.getElementById("appShell").hidden = false;
+        setAuthMessage("");
+        render();
+    } catch (error) {
+        console.error("Could not load KNOVATE account:", error);
+        activeUserId = null;
+        currentUser = null;
+        currentProfile = null;
+        await cloud.auth.signOut();
+        setAuthMessage(error.message || "Unable to load your account. Please try again.");
+    }
+}
+
+
+function leaveApp() {
+    activeUserId = null;
+    currentUser = null;
+    currentProfile = null;
+    memberList = [];
+    courseProgress = [];
+    document.getElementById("appShell").hidden = true;
+    document.getElementById("authScreen").hidden = false;
+}
+
+
+async function bootAuth() {
+    if (!cloud) {
+        document.getElementById("loginForm").hidden = true;
+        document.getElementById("authDescription").textContent = "KNOVATE needs its Supabase project URL and public anon key before sign-in can be enabled.";
+        setAuthMessage("Add the Supabase settings in supabase-config.js, then deploy the schema.");
+        return;
+    }
+
+    cloud.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_OUT" || !session) {
+            leaveApp();
+        } else if (session.user) {
+            window.setTimeout(() => enterApp(session.user), 0);
+        }
+    });
+
+    const { data: { session }, error } = await cloud.auth.getSession();
+    if (error) {
+        setAuthMessage("Unable to check your sign-in. Refresh the page to try again.");
+    } else if (session?.user) {
+        await enterApp(session.user);
+    }
+}
+
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!cloud) return;
+    const email = new FormData(event.currentTarget).get("email").trim();
+    const { error } = await cloud.auth.signInWithOtp({
+        email,
+        options: {
+            shouldCreateUser: false,
+            emailRedirectTo: window.location.href.split("#")[0]
+        }
+    });
+    setAuthMessage(error ? error.message : "If this address has a KNOVATE invitation, a sign-in link is on its way.");
+});
+
+
+document.getElementById("signOut").addEventListener("click", async () => {
+    if (cloud) await cloud.auth.signOut();
+    leaveApp();
+});
+
+
+/* ============================================
+   FILE DATABASE
+============================================ */
+
+const DB_NAME = "knovate_file_storage";
+const DB_STORE = "attachments";
+
+function openFileDB() {
+
+    return new Promise((resolve, reject) => {
+
+        const request = indexedDB.open(DB_NAME, 1);
+
+        request.onupgradeneeded = () => {
+
+            const database = request.result;
+
+            if (!database.objectStoreNames.contains(DB_STORE)) {
+                database.createObjectStore(DB_STORE, {
+                    keyPath: "id"
+                });
+            }
+
+        };
+
+        request.onsuccess = () => resolve(request.result);
+
+        request.onerror = () => reject(request.error);
+
+    });
+
+}
+
+
+async function saveFile(file) {
+
+    const database = await openFileDB();
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = database.transaction(DB_STORE, "readwrite");
+
+        transaction.objectStore(DB_STORE).put({
+            id: makeId(),
+            name: file.name,
+            type: file.type,
+            size: file.size,
+            blob: file
+        }).onsuccess = event => {
+            resolve(event.target.result);
+        };
+
+        transaction.onerror = () => reject(transaction.error);
+
+    });
+
+}
+
+
+async function getFile(id) {
+
+    const database = await openFileDB();
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = database.transaction(DB_STORE, "readonly");
+
+        const request = transaction.objectStore(DB_STORE).get(id);
+
+        request.onsuccess = () => resolve(request.result);
+
+        request.onerror = () => reject(request.error);
+
+    });
+
+}
+
+
+async function removeFile(id) {
+
+    if (!id) return;
+
+    const database = await openFileDB();
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = database.transaction(DB_STORE, "readwrite");
+
+        transaction.objectStore(DB_STORE).delete(id);
+
+        transaction.oncomplete = () => resolve();
+
+        transaction.onerror = () => reject(transaction.error);
+
+    });
+
+}
+
+
+/* ============================================
+   NAVIGATION
+============================================ */
+
+const tabNames = {
+    community: "Community",
+    classroom: "Classroom & Rooms",
+    courses: "Courses",
+    members: "Members",
+    library: "Resource Library",
+    notes: "Notes & Documents",
+    events: "Events & Schedule",
+    about: "About KNOVATE"
+};
+
+
+function changeTab(tab) {
+
+    activeTab = tab;
+    activeRoom = null;
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.toggle("active", item.dataset.tab === tab);
+    });
+
+    document.getElementById("pageTitle").textContent =
+        tabNames[tab] || "KNOVATE";
+
+    document.getElementById("sidebar").classList.remove("open");
+
+    render();
+
+}
+
+
+document.querySelectorAll(".nav-item").forEach(item => {
+
+    item.addEventListener("click", () => {
+        changeTab(item.dataset.tab);
+    });
+
+});
+
+
+document.getElementById("mobileMenu").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("open");
+});
+
+
+/* ============================================
+   RENDER CONTENT
+============================================ */
+
+function render() {
+
+    const content = document.getElementById("content");
+
+    if (!isOwner()) {
+        if (activeTab === "classroom") content.innerHTML = renderLearnerRooms();
+        else if (activeTab === "courses") content.innerHTML = renderLearnerCourses();
+        else if (activeTab === "about") content.innerHTML = renderAbout();
+        else content.innerHTML = renderLearnerHome();
+        return;
+    }
+
+    switch (activeTab) {
+
+        case "community":
+            content.innerHTML = renderCommunity();
+            break;
+
+        case "classroom":
+            content.innerHTML = renderClassroom();
+            break;
+
+        case "courses":
+            content.innerHTML = renderCourses();
+            break;
+
+        case "members":
+            content.innerHTML = renderMembers();
+            break;
+
+        case "library":
+            content.innerHTML = renderLibrary();
+            break;
+
+        case "notes":
+            content.innerHTML = renderNotes();
+            break;
+
+        case "events":
+            content.innerHTML = renderEvents();
+            break;
+
+        case "about":
+            content.innerHTML = renderAbout();
+            break;
+
+        default:
+            content.innerHTML = renderCommunity();
+
+    }
+
+}
+
+
+/* ============================================
+   COMMUNITY FEED
+============================================ */
+
+function renderCommunity() {
+
+    return `
+
+        <div class="welcome">
+
+            <div class="eyebrow" style="color:var(--gold);">
+                Welcome to KNOVATE
+            </div>
+
+            <h1>Knowledge. Community. Growth.</h1>
+
+            <p>
+                A structured learning environment for exploring Islamic
+                studies, accessing educational resources and engaging
+                in beneficial learning activities.
+            </p>
+
+            <button class="btn btn-gold"
+                data-action="go-classroom">
+                Explore Classrooms →
+            </button>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-number">${db.rooms.length}</div>
+                <div class="stat-label">Learning Rooms</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-number">${db.resources.length}</div>
+                <div class="stat-label">Library Resources</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-number">${db.notes.length}</div>
+                <div class="stat-label">Study Notes</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-number">${db.events.length}</div>
+                <div class="stat-label">Scheduled Activities</div>
+            </div>
+
+        </div>
+
+        <div class="section-header">
+            <h2>Community Feed</h2>
+
+            <button class="btn" data-action="add-post">
+                + Create Post
+            </button>
+        </div>
+
+        ${renderPosts()}
+
+        <div class="section-header">
+            <h2>Explore Learning Rooms</h2>
+
+            <button class="btn btn-outline" data-action="go-classroom">
+                View All Rooms →
+            </button>
+        </div>
+
+        ${renderRoomCards()}
+
+    `;
+
+}
+
+
+function renderPosts() {
+
+    if (!db.posts.length) {
+        return `
+            <div class="empty">
+                <strong>No community posts yet</strong>
+                Create your first post to welcome your community.
+            </div>
+        `;
+    }
+
+    return db.posts.slice().reverse().map(post => `
+
+        <article class="post">
+
+            <div class="post-author">
+
+                <div class="avatar">S</div>
+
+                <div>
+                    <strong>${escapeHTML(post.author)}</strong>
+                    <span>${formatDate(post.date)} · Community</span>
+                </div>
+
+            </div>
+
+            <div class="post-text">${escapeHTML(post.body)}</div>
+
+            <div style="margin-top:16px;text-align:right;">
+                <button class="btn btn-danger btn-small"
+                    data-action="delete-post"
+                    data-id="${escapeHTML(post.id)}">
+                    Delete
+                </button>
+            </div>
+
+        </article>
+
+    `).join("");
+
+}
+
+
+/* ============================================
+   CLASSROOM AND ROOMS
+============================================ */
+
+function renderClassroom() {
+
+    if (activeRoom) {
+
+        const room = db.rooms.find(r => r.id === activeRoom);
+
+        if (!room) {
+            activeRoom = null;
+            return renderClassroom();
+        }
+
+        const resources = db.resources.filter(r => r.roomId === room.id);
+
+        return `
+
+            <button class="btn btn-outline" data-action="back-rooms">
+                ← All Rooms
+            </button>
+
+            <div style="margin:22px 0;">
+                <div class="eyebrow">Learning Room</div>
+
+                <h2 class="heading">
+                    ${escapeHTML(room.name)}
+                </h2>
+
+                <p class="description">
+                    ${escapeHTML(room.description)}
+                </p>
+            </div>
+
+            <div class="section-header">
+                <h2>Room Resources</h2>
+
+                <button class="btn" data-action="add-resource"
+                    data-room="${escapeHTML(room.id)}">
+                    + Add Resource
+                </button>
+            </div>
+
+            ${resources.length ? `
+                <div class="resource-grid">
+                    ${resources.map(resource => resourceCard(resource)).join("")}
+                </div>
+            ` : `
+                <div class="empty">
+                    <strong>This room is ready for learning</strong>
+                    Add notes, PDFs, documents, worksheets and other resources.
+                </div>
+            `}
+
+        `;
+
+    }
+
+    return `
+
+        <div class="eyebrow">Your Learning Environment</div>
+
+        <h2 class="heading">Classrooms & Learning Rooms</h2>
+
+        <p class="description">
+            Create separate rooms for each Islamic science, course,
+            subject, programme or learning pathway. Organise resources
+            according to their relevant rooms.
+        </p>
+
+        <div class="section-header">
+
+            <h2>All Learning Rooms</h2>
+
+            <button class="btn" data-action="add-room">
+                + Create New Room
+            </button>
+
+        </div>
+
+        ${renderRoomCards(true)}
+
+    `;
+
+}
+
+
+function renderRoomCards(manage = false) {
+
+    if (!db.rooms.length) {
+
+        return `
+            <div class="empty">
+                <strong>No learning rooms yet</strong>
+                Create a room to begin organising your learning community.
+            </div>
+        `;
+
+    }
+
+    return `
+
+        <div class="room-grid">
+
+            ${db.rooms.map(room => {
+
+                const count = db.resources.filter(r => r.roomId === room.id).length;
+
+                return `
+
+                    <div class="room-card">
+
+                        <div class="room-top">
+                            <span>${escapeHTML(room.icon || "📚")}</span>
+                        </div>
+
+                        <div class="room-body">
+
+                            <h3>${escapeHTML(room.name)}</h3>
+
+                            <p>${escapeHTML(room.description)}</p>
+
+                            <div class="small muted" style="margin-bottom:14px;">
+                                ${count} learning resources
+                            </div>
+
+                            <div class="action-row">
+
+                                <button class="btn"
+                                    data-action="open-room"
+                                    data-id="${escapeHTML(room.id)}">
+                                    Open Room →
+                                </button>
+
+                                ${manage ? `
+                                    <button class="btn btn-outline btn-small"
+                                        data-action="edit-room"
+                                        data-id="${escapeHTML(room.id)}">
+                                        Edit
+                                    </button>
+                                    <button class="btn btn-danger btn-small"
+                                        data-action="delete-room"
+                                        data-id="${escapeHTML(room.id)}">
+                                        Delete
+                                    </button>
+                                ` : ""}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("")}
+
+        </div>
+
+    `;
+
+}
+
+
+/* ============================================
+   RESOURCE LIBRARY
+============================================ */
+
+function renderLibrary() {
+
+    let resources = db.resources.filter(resource => {
+
+        const text = (
+            resource.title + " " +
+            resource.description + " " +
+            resource.category + " "
+        ).toLowerCase();
+
+        return text.includes(librarySearch.toLowerCase());
+
+    });
+
+    return `
+
+        <div class="eyebrow">Digital Learning Collection</div>
+
+        <h2 class="heading">Resource Library</h2>
+
+        <p class="description">
+            Your central collection of Islamic studies learning materials.
+            Upload your own PDFs, books, notes, presentations, recordings,
+            worksheets, study guides and other resources.
+        </p>
+
+        <div class="section-header">
+
+            <h2>All Resources (${db.resources.length})</h2>
+
+            <button class="btn" data-action="add-resource">
+                + Upload Resource
+            </button>
+
+        </div>
+
+        <div class="toolbar">
+
+            <input
+                class="search"
+                id="librarySearch"
+                placeholder="Search your library..."
+                value="${escapeHTML(librarySearch)}"
+            >
+
+        </div>
+
+        ${resources.length ? `
+
+            <div class="resource-grid" id="resourceResults">
+                ${resources.map(resource => resourceCard(resource)).join("")}
+            </div>
+
+        ` : `
+
+            <div class="empty">
+                <strong>Your library is waiting for its first resource</strong>
+                Start adding your own study materials and learning documents.
+                <br><br>
+                <button class="btn" data-action="add-resource">
+                    Upload Your First Resource
+                </button>
+            </div>
+
+        `}
+
+    `;
+
+}
+
+
+function resourceCard(resource) {
+
+    const room = db.rooms.find(r => r.id === resource.roomId);
+
+    const icons = {
+        PDF: "📕",
+        Document: "📄",
+        Image: "🖼",
+        Audio: "🎧",
+        Video: "🎬",
+        Presentation: "📊",
+        Other: "📁",
+        Link: "🔗"
+    };
+
+    return `
+
+        <article class="resource-card">
+
+            <div class="resource-icon">
+                ${icons[resource.type] || "📁"}
+            </div>
+
+            <span class="tag">
+                ${escapeHTML(resource.category || resource.type || "Resource")}
+            </span>
+
+            <h3>${escapeHTML(resource.title)}</h3>
+
+            <p>${escapeHTML(resource.description || "No description provided.")}</p>
+
+            <div class="resource-meta">
+
+                <span>${escapeHTML(room ? room.name : "General Library")}</span>
+
+                <span>${formatDate(resource.date)}</span>
+
+            </div>
+
+            <div class="action-row">
+
+                ${resource.storagePath ? `
+                    <button class="btn btn-small"
+                        data-action="download-resource"
+                        data-id="${escapeHTML(resource.id)}">
+                        ↓ Download
+                    </button>
+                ` : ""}
+
+                ${resource.url ? `
+                    <button class="btn btn-small"
+                        data-action="open-link"
+                        data-id="${escapeHTML(resource.id)}">
+                        Open Link →
+                    </button>
+                ` : ""}
+
+                <button class="btn btn-danger btn-small"
+                    data-action="delete-resource"
+                    data-id="${escapeHTML(resource.id)}">
+                    Delete
+                </button>
+
+            </div>
+
+        </article>
+
+    `;
+
+}
+
+
+/* ============================================
+   PERSONAL NOTES AND DOCUMENTS
+============================================ */
+
+function renderNotes() {
+
+    return `
+
+        <div class="eyebrow">Personal Knowledge Collection</div>
+
+        <h2 class="heading">Notes & Documents</h2>
+
+        <p class="description">
+            Write and organise your own explanations, research notes,
+            lesson drafts, outlines, ideas and learning documents.
+        </p>
+
+        <div class="section-header">
+
+            <h2>Your Notes (${db.notes.length})</h2>
+
+            <button class="btn" data-action="add-note">
+                + Create Note
+            </button>
+
+        </div>
+
+        ${db.notes.length ? `
+
+            <div class="notes-grid">
+
+                ${db.notes.slice().reverse().map(note => `
+
+                    <article class="note-card">
+
+                        <span class="tag">
+                            ${escapeHTML(note.category || "Study Note")}
+                        </span>
+
+                        <h3>${escapeHTML(note.title)}</h3>
+
+                        <div class="small muted">
+                            ${formatDate(note.date)}
+                        </div>
+
+                        <div class="note-body">
+                            ${escapeHTML(note.body)}
+                        </div>
+
+                        <div class="action-row">
+
+                            <button class="btn btn-outline btn-small"
+                                data-action="edit-note"
+                                data-id="${escapeHTML(note.id)}">
+                                Edit
+                            </button>
+
+                            <button class="btn btn-danger btn-small"
+                                data-action="delete-note"
+                                data-id="${escapeHTML(note.id)}">
+                                Delete
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                `).join("")}
+
+            </div>
+
+        ` : `
+
+            <div class="empty">
+                <strong>No notes have been created yet</strong>
+                Start your own knowledge collection.
+                <br><br>
+                <button class="btn" data-action="add-note">
+                    Create Your First Note
+                </button>
+            </div>
+
+        `}
+
+    `;
+
+}
+
+
+/* ============================================
+   EVENTS
+============================================ */
+
+function renderEvents() {
+
+    const events = db.events.slice().sort((a,b) => {
+        return new Date(a.date) - new Date(b.date);
+    });
+
+    return `
+
+        <div class="eyebrow">Community Activities</div>
+
+        <h2 class="heading">Events & Schedule</h2>
+
+        <p class="description">
+            Organise upcoming study sessions, programmes, course dates,
+            revision activities and community announcements.
+        </p>
+
+        <div class="section-header">
+
+            <h2>Scheduled Activities</h2>
+
+            <button class="btn" data-action="add-event">
+                + Add Event
+            </button>
+
+        </div>
+
+        ${events.length ? `
+
+            <div class="event-list">
+
+                ${events.map(event => `
+
+                    <article class="event">
+
+                        <span class="tag">${formatDate(event.date)}</span>
+
+                        <h3>${escapeHTML(event.title)}</h3>
+
+                        <p class="description">
+                            ${escapeHTML(event.description)}
+                        </p>
+
+                        <div style="margin-top:14px;">
+                            <button class="btn btn-danger btn-small"
+                                data-action="delete-event"
+                                data-id="${escapeHTML(event.id)}">
+                                Delete Event
+                            </button>
+                        </div>
+
+                    </article>
+
+                `).join("")}
+
+            </div>
+
+        ` : `
+
+            <div class="empty">
+                <strong>No scheduled activities</strong>
+                Add your first community event or study activity.
+            </div>
+
+        `}
+
+    `;
+
+}
+
+
+/* ============================================
+   ABOUT KNOVATE
+============================================ */
+
+function renderAbout() {
+
+    return `
+
+        <div class="about-banner">
+
+            <img
+                src="KNOVATE%20Monogram%20Logo.png"
+                class="about-logo"
+                alt="KNOVATE Logo"
+            >
+
+            <div class="eyebrow">Knowledge & Learning Community</div>
+
+            <h2>Welcome to KNOVATE</h2>
+
+            <p>
+                KNOVATE is a learning and educational resource space
+                dedicated to organising knowledge, supporting structured
+                learning and creating opportunities for reflection
+                and beneficial action.
+            </p>
+
+        </div>
+
+        <div class="founder-box">
+
+            <div class="eyebrow" style="color:var(--gold);">
+                Founder · Owner · Author
+            </div>
+
+            <h3>Sumaiyah Fat-hi Gurnah</h3>
+
+            <p style="font-size:13px;line-height:1.9;color:#d5e0d8;">
+                Founder and creator of KNOVATE, responsible for developing
+                its educational vision, organising learning resources
+                and creating structured learning experiences.
+            </p>
+
+        </div>
+
+        <div class="section-header">
+            <h2>Our Learning Areas</h2>
+        </div>
+
+        ${renderRoomCards()}
+
+    `;
+
+}
+
+
+function renderCourses() {
+    return `
+        <div class="eyebrow">Structured Learning</div>
+        <h2 class="heading">Courses</h2>
+        <p class="description">Build courses from ordered modules and text lessons. Choose attachments and learner progress separately for each course.</p>
+        <div class="section-header">
+            <h2>All Courses (${db.courses.length})</h2>
+            <button class="btn" data-action="add-course">+ Create Course</button>
+        </div>
+        ${db.courses.length ? `<div class="room-grid">${db.courses.map(course => `
+            <article class="room-card">
+                <div class="room-top"><span>▣</span></div>
+                <div class="room-body">
+                    <span class="tag">${course.published ? "Published" : "Draft"}</span>
+                    <h3>${escapeHTML(course.title)}</h3>
+                    <p>${escapeHTML(course.description || "No description provided.")}</p>
+                    <div class="small muted" style="margin-bottom:14px;">${course.modules.length} modules · ${course.modules.reduce((n, item) => n + item.lessons.length, 0)} lessons · ${courseProgress.filter(progress => course.modules.some(module => module.lessons.some(lesson => lesson.id === progress.lesson_id))).length} completions</div>
+                    <div class="action-row">
+                        <button class="btn btn-outline btn-small" data-action="edit-course" data-id="${escapeHTML(course.id)}">Edit</button>
+                        <button class="btn btn-small" data-action="add-module" data-id="${escapeHTML(course.id)}">+ Module</button>
+                        <button class="btn btn-outline btn-small" data-action="toggle-course" data-id="${escapeHTML(course.id)}">${course.published ? "Unpublish" : "Publish"}</button>
+                        <button class="btn btn-danger btn-small" data-action="delete-course" data-id="${escapeHTML(course.id)}">Delete</button>
+                    </div>
+                    ${course.modules.map(module => `
+                        <div style="border-top:1px solid var(--border);margin-top:14px;padding-top:12px;">
+                            <strong>${escapeHTML(module.title)}</strong>
+                            <button class="btn btn-outline btn-small" data-action="add-lesson" data-id="${escapeHTML(module.id)}" style="margin-left:8px;">+ Lesson</button>
+                            <button class="btn btn-danger btn-small" data-action="delete-module" data-id="${escapeHTML(module.id)}" style="margin-left:5px;">Remove Module</button>
+                            <div style="margin-top:8px;">${module.lessons.map(lesson => `<div class="action-row" style="align-items:center;margin:7px 0;"><span class="small">${escapeHTML(lesson.title)}</span><button class="btn btn-outline btn-small" data-action="edit-lesson" data-id="${escapeHTML(lesson.id)}" data-module="${escapeHTML(module.id)}">Edit</button><button class="btn btn-danger btn-small" data-action="delete-lesson" data-id="${escapeHTML(lesson.id)}" data-module="${escapeHTML(module.id)}">Remove</button></div>`).join("") || `<span class="small muted">No lessons yet</span>`}</div>
+                        </div>
+                    `).join("")}
+                </div>
+            </article>
+        `).join("")}</div>` : `<div class="empty"><strong>No courses yet</strong>Create a course, add modules and write its lessons.</div>`}
+    `;
+}
+
+
+function renderMembers() {
+    return `
+        <div class="eyebrow">Access Control</div>
+        <h2 class="heading">Members</h2>
+        <p class="description">Invite learners by email, disable access temporarily, or remove an account.</p>
+        <form id="inviteForm" class="card" style="max-width:760px;margin-top:22px;">
+            <div class="form-group"><label for="inviteName">Learner name</label><input class="field" id="inviteName" name="displayName" autocomplete="name"></div>
+            <div class="form-group"><label for="inviteEmail">Email address *</label><input class="field" id="inviteEmail" name="email" type="email" required></div>
+            <button class="btn" type="submit">Send Invitation</button>
+        </form>
+        <div class="section-header"><h2>Accounts (${memberList.length})</h2></div>
+        ${memberList.length ? `<div class="notes-grid">${memberList.map(member => `
+            <article class="note-card">
+                <span class="tag">${escapeHTML(member.role)} · ${escapeHTML(member.status)}</span>
+                <h3>${escapeHTML(member.display_name || "KNOVATE Member")}</h3>
+                <p class="muted small">${escapeHTML(member.email)}</p>
+                ${member.role === "member" ? `<div class="action-row" style="margin-top:14px;">
+                    <button class="btn btn-outline btn-small" data-action="toggle-member" data-id="${escapeHTML(member.id)}" data-status="${escapeHTML(member.status)}">${member.status === "active" ? "Disable access" : "Restore access"}</button>
+                    <button class="btn btn-danger btn-small" data-action="remove-member" data-id="${escapeHTML(member.id)}">Remove</button>
+                </div>` : ""}
+            </article>
+        `).join("")}</div>` : `<div class="empty"><strong>No member accounts</strong>Invite the first learner using the form above.</div>`}
+    `;
+}
+
+
+function renderLearnerHome() {
+    const published = db.courses.filter(course => course.published);
+    return `
+        <div class="welcome"><div class="eyebrow" style="color:var(--gold);">Welcome to KNOVATE</div><h1>Knowledge. Community. Growth.</h1><p>Explore your learning rooms and continue with an available course.</p><button class="btn btn-gold" data-action="go-courses">Browse Courses</button></div>
+        <div class="stats">
+            <div class="stat"><div class="stat-number">${db.rooms.length}</div><div class="stat-label">Learning Rooms</div></div>
+            <div class="stat"><div class="stat-number">${published.length}</div><div class="stat-label">Published Courses</div></div>
+            <div class="stat"><div class="stat-number">${db.events.length}</div><div class="stat-label">Activities</div></div>
+            <div class="stat"><div class="stat-number">${courseProgress.length}</div><div class="stat-label">Lessons Completed</div></div>
+        </div>
+        <div class="section-header"><h2>Published Courses</h2><button class="btn btn-outline" data-action="go-courses">View Courses</button></div>
+        ${published.length ? `<div class="room-grid">${published.slice(0,3).map(course => `<article class="room-card"><div class="room-top"><span>▣</span></div><div class="room-body"><h3>${escapeHTML(course.title)}</h3><p>${escapeHTML(course.description)}</p><button class="btn" data-action="open-course" data-id="${escapeHTML(course.id)}">Open Course</button></div></article>`).join("")}</div>` : `<div class="empty"><strong>No published courses</strong>Your course list will appear here when the owner publishes a course.</div>`}
+    `;
+}
+
+
+function renderLearnerRooms() {
+    return `<div class="eyebrow">Your Learning Environment</div><h2 class="heading">Learning Rooms</h2><p class="description">Browse the subjects and study spaces available in KNOVATE.</p>${renderRoomCards()}`;
+}
+
+
+function renderLearnerCourses() {
+    const course = db.courses.find(item => item.id === activeCourse && item.published);
+    if (course) {
+        return `<button class="btn btn-outline" data-action="back-courses">← All Courses</button><div style="margin:22px 0;"><div class="eyebrow">Course</div><h2 class="heading">${escapeHTML(course.title)}</h2><p class="description">${escapeHTML(course.description)}</p></div>${course.modules.length ? course.modules.map(module => `<section class="card" style="margin:14px 0;"><h3>${escapeHTML(module.title)}</h3>${module.lessons.map(lesson => {
+            const complete = courseProgress.some(item => item.lesson_id === lesson.id);
+            return `<article style="border-top:1px solid var(--border);margin-top:12px;padding-top:12px;"><h4>${escapeHTML(lesson.title)}</h4><div class="note-body">${escapeHTML(lesson.body)}</div>${course.settings?.attachments && lesson.attachmentUrl ? `<a href="${escapeHTML(lesson.attachmentUrl)}" target="_blank" rel="noopener noreferrer">Open lesson attachment</a>` : ""}${course.settings?.progress ? `<button class="btn ${complete ? "btn-outline" : ""} btn-small" data-action="toggle-progress" data-id="${escapeHTML(lesson.id)}">${complete ? "Completed" : "Mark complete"}</button>` : ""}</article>`;
+        }).join("")}</section>`).join("") : `<div class="empty"><strong>Lessons are being prepared</strong>Check back soon for course content.</div>`}`;
+    }
+    const courses = db.courses.filter(item => item.published);
+    return `<div class="eyebrow">Structured Learning</div><h2 class="heading">Courses</h2><p class="description">Continue a course or explore published lessons.</p>${courses.length ? `<div class="room-grid">${courses.map(item => `<article class="room-card"><div class="room-top"><span>▣</span></div><div class="room-body"><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p><div class="small muted" style="margin-bottom:14px;">${item.modules.length} modules · ${item.modules.reduce((n, module) => n + module.lessons.length, 0)} lessons</div><button class="btn" data-action="open-course" data-id="${escapeHTML(item.id)}">Open Course</button></div></article>`).join("")}</div>` : `<div class="empty"><strong>No published courses</strong>New courses will appear here after publication.</div>`}`;
+}
+
+
+/* ============================================
+   MODAL FUNCTIONS
+============================================ */
+
+const backdrop = document.getElementById("modalBackdrop");
+
+const modalTitle = document.getElementById("modalTitle");
+
+const modalBody = document.getElementById("modalBody");
+
+
+function showModal(title, html) {
+
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+
+    backdrop.classList.add("open");
+
+}
+
+
+function closeModal() {
+
+    backdrop.classList.remove("open");
+
+    modalBody.innerHTML = "";
+
+    editingNote = null;
+
+}
+
+
+document.getElementById("closeModal").addEventListener("click", closeModal);
+
+
+backdrop.addEventListener("click", event => {
+
+    if (event.target === backdrop) {
+        closeModal();
+    }
+
+});
+
+
+function roomOptions(selected = "") {
+
+    return `
+
+        <option value="">General Library</option>
+
+        ${db.rooms.map(room => `
+
+            <option
+                value="${escapeHTML(room.id)}"
+                ${selected === room.id ? "selected" : ""}
+            >
+                ${escapeHTML(room.name)}
+            </option>
+
+        `).join("")}
+
+    `;
+
+}
+
+
+/* CREATE ROOM */
+
+function addRoomForm(room = null) {
+
+    showModal(room ? "Edit Learning Room" : "Create Learning Room", `
+
+        <form id="roomForm">
+
+            <input type="hidden" name="roomId" value="${escapeHTML(room?.id || "")}">
+
+            <div class="form-group">
+                <label>Room Name *</label>
+                <input
+                    class="field"
+                    name="name"
+                    value="${escapeHTML(room?.name || "") }"
+                    placeholder="e.g. Qur'an & Tafsir"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea
+                    class="field"
+                    name="description"
+                >${escapeHTML(room?.description || "")}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Room Icon</label>
+                <input
+                    class="field"
+                    name="icon"
+                    value="${escapeHTML(room?.icon || "") }"
+                    placeholder="📖"
+                    maxlength="8"
+                >
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-outline"
+                    data-action="close-modal">Cancel</button>
+
+                <button class="btn" type="submit">${room ? "Save Room" : "Create Room"}</button>
+            </div>
+
+        </form>
+
+    `);
+
+}
+
+
+/* UPLOAD RESOURCE */
+
+function addResourceForm(preselectedRoom = "") {
+
+    showModal("Add Library Resource", `
+
+        <form id="resourceForm">
+
+            <div class="form-group">
+                <label>Resource Title *</label>
+
+                <input class="field"
+                    name="title"
+                    placeholder="e.g. Introduction to Tafsir Notes"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+
+                <textarea class="field"
+                    name="description"
+                    placeholder="What is this resource about?"
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Subject / Category</label>
+
+                <input class="field"
+                    name="category"
+                    placeholder="e.g. Tafsir, Aqeedah, Fiqh, Arabic"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Choose Learning Room</label>
+
+                <select class="field" name="roomId">
+                    ${roomOptions(preselectedRoom)}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Resource Type</label>
+
+                <select class="field" name="type">
+                    <option>PDF</option>
+                    <option>Document</option>
+                    <option>Image</option>
+                    <option>Audio</option>
+                    <option>Video</option>
+                    <option>Presentation</option>
+                    <option>Other</option>
+                    <option>Link</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Upload File</label>
+
+                <input class="field"
+                    name="file"
+                    type="file"
+                >
+
+                <div class="field-hint">
+                    You can upload PDFs, Word documents, images,
+                    audio, video and other files.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>External Resource Link (Optional)</label>
+
+                <input class="field"
+                    name="url"
+                    type="url"
+                    placeholder="https://..."
+                >
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button" class="btn btn-outline"
+                    data-action="close-modal">
+                    Cancel
+                </button>
+
+                <button class="btn" type="submit">
+                    Save Resource
+                </button>
+
+            </div>
+
+        </form>
+
+    `);
+
+}
+
+
+/* CREATE OR EDIT NOTE */
+
+function addNoteForm(note = null) {
+
+    editingNote = note ? note.id : null;
+
+    showModal(note ? "Edit Study Note" : "Create Study Note", `
+
+        <form id="noteForm">
+
+            <div class="form-group">
+                <label>Note Title *</label>
+
+                <input class="field"
+                    name="title"
+                    value="${escapeHTML(note?.title || "")}"
+                    placeholder="Enter your note title"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Subject / Category</label>
+
+                <input class="field"
+                    name="category"
+                    value="${escapeHTML(note?.category || "")}"
+                    placeholder="e.g. Arabic Grammar, Tafsir, Fiqh"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Learning Room</label>
+
+                <select class="field" name="roomId">
+                    ${roomOptions(note?.roomId || "")}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Note Content *</label>
+
+                <textarea
+                    class="field"
+                    name="body"
+                    style="min-height:220px;"
+                    placeholder="Write your study notes here..."
+                    required
+                >${escapeHTML(note?.body || "")}</textarea>
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button" class="btn btn-outline"
+                    data-action="close-modal">
+                    Cancel
+                </button>
+
+                <button class="btn" type="submit">
+                    Save Note
+                </button>
+
+            </div>
+
+        </form>
+
+    `);
+
+}
+
+
+/* CREATE POST */
+
+function addPostForm() {
+
+    showModal("Create Community Post", `
+
+        <form id="postForm">
+
+            <div class="form-group">
+                <label>Post Content *</label>
+
+                <textarea
+                    class="field"
+                    name="body"
+                    style="min-height:180px;"
+                    placeholder="Share an announcement, reflection, update or learning discussion..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button" class="btn btn-outline"
+                    data-action="close-modal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn">
+                    Publish Post
+                </button>
+
+            </div>
+
+        </form>
+
+    `);
+
+}
+
+
+/* CREATE EVENT */
+
+function addEventForm() {
+
+    showModal("Schedule an Activity", `
+
+        <form id="eventForm">
+
+            <div class="form-group">
+                <label>Activity Title *</label>
+
+                <input class="field"
+                    name="title"
+                    placeholder="e.g. Arabic Revision Session"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Date *</label>
+
+                <input class="field"
+                    type="date"
+                    name="date"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+
+                <textarea
+                    class="field"
+                    name="description"
+                    placeholder="Describe the activity..."
+                ></textarea>
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button" class="btn btn-outline"
+                    data-action="close-modal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn">
+                    Save Activity
+                </button>
+
+            </div>
+
+        </form>
+
+    `);
+
+}
+
+
+function addCourseForm(course = null) {
+    showModal(course ? "Edit Course" : "Create Course", `
+        <form id="courseForm">
+            <input type="hidden" name="courseId" value="${escapeHTML(course?.id || "")}">
+            <div class="form-group"><label>Course title *</label><input class="field" name="title" value="${escapeHTML(course?.title || "")}" required></div>
+            <div class="form-group"><label>Description</label><textarea class="field" name="description">${escapeHTML(course?.description || "")}</textarea></div>
+            <div class="form-group"><label>Learning room</label><select class="field" name="roomId">${roomOptions(course?.roomId || "")}</select></div>
+            <div class="form-group"><label><input type="checkbox" name="attachments" ${course?.settings?.attachments !== false ? "checked" : ""}> Allow lesson attachments</label></div>
+            <div class="form-group"><label><input type="checkbox" name="progress" ${course?.settings?.progress !== false ? "checked" : ""}> Track learner progress</label></div>
+            <div class="form-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancel</button><button class="btn" type="submit">${course ? "Save Course" : "Create Course"}</button></div>
+        </form>
+    `);
+}
+
+
+function addModuleForm(courseId) {
+    showModal("Add Course Module", `
+        <form id="moduleForm">
+            <input type="hidden" name="courseId" value="${escapeHTML(courseId)}">
+            <div class="form-group"><label>Module title *</label><input class="field" name="title" required></div>
+            <div class="form-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancel</button><button class="btn" type="submit">Add Module</button></div>
+        </form>
+    `);
+}
+
+
+function addLessonForm(moduleId, lesson = null) {
+    const course = db.courses.find(item => item.modules.some(module => module.id === moduleId));
+    showModal(lesson ? "Edit Course Lesson" : "Write Course Lesson", `
+        <form id="lessonForm">
+            <input type="hidden" name="moduleId" value="${escapeHTML(moduleId)}">
+            <input type="hidden" name="lessonId" value="${escapeHTML(lesson?.id || "")}">
+            <div class="form-group"><label>Lesson title *</label><input class="field" name="title" value="${escapeHTML(lesson?.title || "")}" required></div>
+            <div class="form-group"><label>Lesson text *</label><textarea class="field" name="body" style="min-height:220px;" required>${escapeHTML(lesson?.body || "")}</textarea></div>
+            ${course?.settings?.attachments ? `<div class="form-group"><label>Attachment file</label><input class="field" name="attachment" type="file"><div class="field-hint">Maximum 25 MB per lesson file.${lesson?.attachmentPath ? " A file is already attached; upload another to replace it." : ""}</div></div><div class="form-group"><label>Or add a link</label><input class="field" name="attachmentUrl" value="${escapeHTML(lesson?.attachmentLink || "")}" type="url" placeholder="https://..."></div>` : ""}
+            <div class="form-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancel</button><button class="btn" type="submit">Save Lesson</button></div>
+        </form>
+    `);
+}
+
+
+/* ============================================
+   FORM SUBMISSIONS
+============================================ */
+
+document.addEventListener("submit", async event => {
+
+    const form = event.target;
+
+    if (form.id === "loginForm") return;
+
+    if (!form.id.endsWith("Form")) return;
+
+    event.preventDefault();
+
+    const values = new FormData(form);
+
+    if (form.id === "inviteForm") {
+        try {
+            const { error } = await cloud.functions.invoke("invite-member", {
+                body: {
+                    email: values.get("email").trim(),
+                    displayName: values.get("displayName").trim()
+                }
+            });
+            if (error) throw error;
+            form.reset();
+            await loadCloudData();
+            render();
+            notify("Invitation sent.");
+        } catch (error) {
+            console.error(error);
+            notify(error.message || "Unable to send the invitation.");
+        }
+        return;
+    }
+
+    try {
+
+        if (form.id === "roomForm") {
+
+            const name = values.get("name").trim();
+            if (!name) return;
+            const roomId = values.get("roomId");
+            if (roomId) {
+                const room = db.rooms.find(item => item.id === roomId);
+                if (!room) return;
+                Object.assign(room, {
+                    name,
+                    description: values.get("description").trim(),
+                    icon: values.get("icon").trim() || "📚"
+                });
+            } else {
+                db.rooms.push({
+                    id: makeId(), name,
+                    description: values.get("description").trim(),
+                    icon: values.get("icon").trim() || "📚"
+                });
+            }
+
+            saveData();
+
+            closeModal();
+
+            render();
+
+            notify("Learning room created successfully.");
+
+        }
+
+        else if (form.id === "courseForm") {
+            const title = values.get("title").trim();
+            if (!title) return;
+            const courseId = values.get("courseId");
+            const course = db.courses.find(item => item.id === courseId);
+            const courseData = {
+                roomId: values.get("roomId"),
+                title,
+                description: values.get("description").trim(),
+                settings: {
+                    attachments: values.get("attachments") === "on",
+                    progress: values.get("progress") === "on"
+                }
+            };
+            if (course) Object.assign(course, courseData);
+            else db.courses.push({ id: makeId(), ...courseData, published: false, modules: [] });
+            saveData();
+            closeModal();
+            render();
+            notify("Course created as a draft.");
+        }
+
+        else if (form.id === "moduleForm") {
+            const course = db.courses.find(item => item.id === values.get("courseId"));
+            const title = values.get("title").trim();
+            if (!course || !title) return;
+            course.modules.push({ id: makeId(), title, lessons: [], position: course.modules.length });
+            saveData();
+            closeModal();
+            render();
+            notify("Module added.");
+        }
+
+        else if (form.id === "lessonForm") {
+            const module = db.courses.flatMap(course => course.modules).find(item => item.id === values.get("moduleId"));
+            const title = values.get("title").trim();
+            const body = values.get("body").trim();
+            if (!module || !title || !body) return;
+            const lessonId = values.get("lessonId");
+            const existing = module.lessons.find(item => item.id === lessonId);
+            const lesson = {
+                id: existing?.id || makeId(), title, body,
+                attachmentPath: existing?.attachmentPath || "",
+                attachmentLink: values.get("attachmentUrl")?.trim() || "",
+                position: existing?.position ?? module.lessons.length
+            };
+            const attachment = values.get("attachment");
+            if (attachment && attachment.size > 0) {
+                if (attachment.size > 25 * 1024 * 1024) throw new Error("Lesson attachments must be 25 MB or smaller.");
+                const course = db.courses.find(item => item.modules.includes(module));
+                lesson.attachmentPath = `${course.id}/${lesson.id}-${attachment.name.replace(/[^\w.-]/g, "_")}`;
+                const { error } = await cloud.storage.from("knovate-files").upload(lesson.attachmentPath, attachment, { upsert: true });
+                if (error) throw error;
+            }
+            if (existing) Object.assign(existing, lesson);
+            else module.lessons.push(lesson);
+            saveData();
+            closeModal();
+            render();
+            notify("Lesson saved.");
+        }
+
+
+        else if (form.id === "resourceForm") {
+
+            const file = values.get("file");
+
+            let storagePath = null;
+            let fileName = "";
+
+            if (file && file.size > 0) {
+                fileName = file.name;
+                storagePath = `resources/${makeId()}-${file.name.replace(/[^\w.-]/g, "_")}`;
+                const { error } = await cloud.storage.from("knovate-files").upload(storagePath, file);
+                if (error) throw error;
+            }
+
+            const resource = {
+
+                id: makeId(),
+
+                title: values.get("title").trim(),
+
+                description: values.get("description").trim(),
+
+                category: values.get("category").trim(),
+
+                roomId: values.get("roomId"),
+
+                type: values.get("type"),
+
+                storagePath: storagePath,
+
+                fileName: fileName,
+
+                url: values.get("url").trim(),
+
+                date: new Date().toISOString()
+
+            };
+
+            if (!resource.title) return;
+
+            db.resources.push(resource);
+
+            saveData();
+
+            closeModal();
+
+            render();
+
+            notify("Resource added to your library.");
+
+        }
+
+
+        else if (form.id === "noteForm") {
+
+            const note = {
+
+                id: editingNote || makeId(),
+
+                title: values.get("title").trim(),
+
+                category: values.get("category").trim(),
+
+                roomId: values.get("roomId"),
+
+                body: values.get("body").trim(),
+
+                date: new Date().toISOString()
+
+            };
+
+            if (!note.title || !note.body) return;
+
+            if (editingNote) {
+
+                const index = db.notes.findIndex(n => n.id === editingNote);
+
+                if (index !== -1) {
+                    db.notes[index] = note;
+                }
+
+            } else {
+
+                db.notes.push(note);
+
+            }
+
+            saveData();
+
+            closeModal();
+
+            render();
+
+            notify("Study note saved.");
+
+        }
+
+
+        else if (form.id === "postForm") {
+
+            const body = values.get("body").trim();
+
+            if (!body) return;
+
+            db.posts.push({
+
+                id: makeId(),
+
+                author: "Sumaiyah Fat-hi Gurnah",
+
+                body: body,
+
+                date: new Date().toISOString()
+
+            });
+
+            saveData();
+
+            closeModal();
+
+            render();
+
+            notify("Community post published.");
+
+        }
+
+
+        else if (form.id === "eventForm") {
+
+            db.events.push({
+
+                id: makeId(),
+
+                title: values.get("title").trim(),
+
+                date: values.get("date"),
+
+                description: values.get("description").trim()
+
+            });
+
+            saveData();
+
+            closeModal();
+
+            render();
+
+            notify("Activity added to the schedule.");
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        notify("Something went wrong. Please try again.");
+
+    }
+
+});
+
+
+/* ============================================
+   DOWNLOAD RESOURCE
+============================================ */
+
+async function downloadResource(id) {
+
+    try {
+
+        const resource = db.resources.find(r => r.id === id);
+
+        if (!resource || !resource.storagePath) return;
+        const { data, error } = await cloud.storage.from("knovate-files")
+            .createSignedUrl(resource.storagePath, 60, { download: resource.fileName || true });
+        if (error) throw error;
+        window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+
+    } catch (error) {
+
+        console.error(error);
+
+        notify("Unable to download this resource.");
+
+    }
+
+}
+
+
+/* ============================================
+   ACTION HANDLER
+============================================ */
+
+document.addEventListener("click", async event => {
+
+    const button = event.target.closest("[data-action]");
+
+    if (!button) return;
+
+    const action = button.dataset.action;
+
+    const id = button.dataset.id;
+
+
+    switch (action) {
+
+        case "go-classroom":
+            changeTab("classroom");
+            break;
+
+        case "go-courses":
+            changeTab("courses");
+            break;
+
+        case "add-course":
+            addCourseForm();
+            break;
+
+        case "edit-course": {
+            const course = db.courses.find(item => item.id === id);
+            if (course) addCourseForm(course);
+            break;
+        }
+
+        case "add-module":
+            addModuleForm(id);
+            break;
+
+        case "add-lesson":
+            addLessonForm(id);
+            break;
+
+        case "edit-lesson": {
+            const module = db.courses.flatMap(course => course.modules)
+                .find(item => item.id === button.dataset.module);
+            const lesson = module?.lessons.find(item => item.id === id);
+            if (module && lesson) addLessonForm(module.id, lesson);
+            break;
+        }
+
+        case "delete-lesson": {
+            const module = db.courses.flatMap(course => course.modules)
+                .find(item => item.id === button.dataset.module);
+            const lesson = module?.lessons.find(item => item.id === id);
+            if (!module || !lesson || !confirm("Remove this lesson and its completion records?")) break;
+            if (lesson.attachmentPath) {
+                await cloud.storage.from("knovate-files").remove([lesson.attachmentPath]);
+            }
+            module.lessons = module.lessons.filter(item => item.id !== id);
+            saveData();
+            render();
+            notify("Lesson removed.");
+            break;
+        }
+
+        case "delete-module": {
+            const course = db.courses.find(item => item.modules.some(module => module.id === id));
+            const module = course?.modules.find(item => item.id === id);
+            if (!course || !module || !confirm("Remove this module and all of its lessons?")) break;
+            const paths = module.lessons.map(lesson => lesson.attachmentPath).filter(Boolean);
+            if (paths.length) await cloud.storage.from("knovate-files").remove(paths);
+            course.modules = course.modules.filter(item => item.id !== id);
+            saveData();
+            render();
+            notify("Module removed.");
+            break;
+        }
+
+        case "toggle-course": {
+            const course = db.courses.find(item => item.id === id);
+            if (!course) break;
+            course.published = !course.published;
+            saveData();
+            render();
+            notify(course.published ? "Course published." : "Course returned to draft.");
+            break;
+        }
+
+        case "delete-course": {
+            if (!confirm("Delete this course and all of its modules and lessons?")) break;
+            const course = db.courses.find(item => item.id === id);
+            const attachmentPaths = course?.modules.flatMap(module => module.lessons)
+                .map(lesson => lesson.attachmentPath).filter(Boolean) || [];
+            if (attachmentPaths.length) {
+                await cloud.storage.from("knovate-files").remove(attachmentPaths);
+            }
+            db.courses = db.courses.filter(item => item.id !== id);
+            activeCourse = null;
+            saveData();
+            render();
+            notify("Course deleted.");
+            break;
+        }
+
+        case "open-course":
+            activeCourse = id;
+            changeTab("courses");
+            break;
+
+        case "back-courses":
+            activeCourse = null;
+            render();
+            break;
+
+        case "toggle-progress": {
+            const existing = courseProgress.find(item => item.lesson_id === id);
+            if (existing) {
+                const { error } = await cloud.from("course_progress")
+                    .delete().eq("user_id", currentUser.id).eq("lesson_id", id);
+                if (error) { notify(error.message); break; }
+                courseProgress = courseProgress.filter(item => item.lesson_id !== id);
+            } else {
+                const { data, error } = await cloud.from("course_progress")
+                    .insert({ user_id: currentUser.id, lesson_id: id }).select().single();
+                if (error) { notify(error.message); break; }
+                courseProgress.push(data);
+            }
+            render();
+            break;
+        }
+
+        case "toggle-member": {
+            const member = memberList.find(item => item.id === id);
+            if (!member) break;
+            const status = member.status === "active" ? "disabled" : "active";
+            const { error } = await cloud.from("profiles").update({ status }).eq("id", id);
+            if (error) { notify(error.message); break; }
+            await loadCloudData();
+            render();
+            notify(status === "active" ? "Member access restored." : "Member access disabled.");
+            break;
+        }
+
+        case "remove-member": {
+            if (!confirm("Permanently remove this member and their account?")) break;
+            const { error } = await cloud.functions.invoke("manage-member", { body: { userId: id } });
+            if (error) { notify(error.message || "Unable to remove the member."); break; }
+            await loadCloudData();
+            render();
+            notify("Member removed.");
+            break;
+        }
+
+        case "add-room":
+            addRoomForm();
+            break;
+
+        case "edit-room": {
+            const room = db.rooms.find(item => item.id === id);
+            if (room) addRoomForm(room);
+            break;
+        }
+
+        case "add-resource":
+            addResourceForm(button.dataset.room || "");
+            break;
+
+        case "add-note":
+            addNoteForm();
+            break;
+
+        case "edit-note": {
+
+            const note = db.notes.find(n => n.id === id);
+
+            if (note) addNoteForm(note);
+
+            break;
+
+        }
+
+        case "add-post":
+            addPostForm();
+            break;
+
+        case "add-event":
+            addEventForm();
+            break;
+
+        case "close-modal":
+            closeModal();
+            break;
+
+        case "back-rooms":
+            activeRoom = null;
+            render();
+            break;
+
+        case "open-room":
+            activeRoom = id;
+            render();
+            break;
+
+        case "delete-room": {
+
+            const room = db.rooms.find(r => r.id === id);
+
+            if (!room) break;
+
+            if (!confirm(
+                "Delete this room? Existing resources and notes will remain in your general library."
+            )) break;
+
+            db.rooms = db.rooms.filter(r => r.id !== id);
+
+            db.resources.forEach(resource => {
+                if (resource.roomId === id) resource.roomId = "";
+            });
+
+            db.notes.forEach(note => {
+                if (note.roomId === id) note.roomId = "";
+            });
+            db.courses.forEach(course => {
+                if (course.roomId === id) course.roomId = "";
+            });
+
+            activeRoom = null;
+
+            saveData();
+
+            render();
+
+            notify("Room deleted.");
+
+            break;
+
+        }
+
+        case "delete-resource": {
+
+            if (!confirm("Delete this resource permanently?")) break;
+
+            const resource = db.resources.find(r => r.id === id);
+
+            if (resource?.storagePath) {
+                await cloud.storage.from("knovate-files").remove([resource.storagePath]);
+            }
+
+            db.resources = db.resources.filter(r => r.id !== id);
+
+            saveData();
+
+            render();
+
+            notify("Resource deleted.");
+
+            break;
+
+        }
+
+        case "download-resource":
+
+            await downloadResource(id);
+
+            break;
+
+        case "open-link": {
+
+            const resource = db.resources.find(r => r.id === id);
+
+            if (!resource?.url) break;
+
+            try {
+                const url = new URL(resource.url);
+
+                if (url.protocol === "https:" || url.protocol === "http:") {
+                    window.open(url.href, "_blank", "noopener,noreferrer");
+                } else {
+                    notify("Only web links are supported.");
+                }
+
+            } catch {
+                notify("This link is invalid.");
+            }
+
+            break;
+
+        }
+
+        case "delete-note": {
+
+            if (!confirm("Delete this note?")) break;
+
+            db.notes = db.notes.filter(n => n.id !== id);
+
+            saveData();
+
+            render();
+
+            notify("Note deleted.");
+
+            break;
+
+        }
+
+        case "delete-post": {
+
+            if (!confirm("Delete this community post?")) break;
+
+            db.posts = db.posts.filter(p => p.id !== id);
+
+            saveData();
+
+            render();
+
+            notify("Post deleted.");
+
+            break;
+
+        }
+
+        case "delete-event": {
+
+            if (!confirm("Delete this activity?")) break;
+
+            db.events = db.events.filter(e => e.id !== id);
+
+            saveData();
+
+            render();
+
+            notify("Activity deleted.");
+
+            break;
+
+        }
+
+    }
+
+});
+
+
+/* ============================================
+   QUICK CREATE MENU
+============================================ */
+
+document.getElementById("quickAdd").addEventListener("click", () => {
+
+    showModal("Create Something New", `
+
+        <div style="display:grid;gap:11px;">
+
+            <button class="btn" data-action="add-post">
+                ✎ &nbsp; Create Community Post
+            </button>
+
+            <button class="btn" data-action="add-room">
+                ▤ &nbsp; Create Learning Room
+            </button>
+
+            <button class="btn" data-action="add-course">
+                ▣ &nbsp; Create Course
+            </button>
+
+            <button class="btn" data-action="add-resource">
+                ▧ &nbsp; Upload Resource
+            </button>
+
+            <button class="btn" data-action="add-note">
+                ✎ &nbsp; Create Study Note
+            </button>
+
+            <button class="btn" data-action="add-event">
+                ◷ &nbsp; Add Activity or Event
+            </button>
+
+        </div>
+
+    `);
+
+});
+
+
+/* ============================================
+   LIBRARY SEARCH
+============================================ */
+
+document.addEventListener("input", event => {
+
+    if (event.target.id === "librarySearch") {
+
+        librarySearch = event.target.value;
+
+        const position = event.target.selectionStart;
+
+        render();
+
+        const newInput = document.getElementById("librarySearch");
+
+        newInput?.focus();
+
+        newInput?.setSelectionRange(position, position);
+
+    }
+
+});
+
+
+/* ============================================
+   START APPLICATION
+============================================ */
+
+bootAuth();
+
+</script>
+
+</body>
+</html>

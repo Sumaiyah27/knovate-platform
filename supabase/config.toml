@@ -1,0 +1,7 @@
+project_id = "ghzbfwweuehvnwieehcp"
+
+[functions.invite-member]
+verify_jwt = true
+
+[functions.manage-member]
+verify_jwt = true
